@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="20" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="592" height="352" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Left Vibe Card -->
+  <rect x="64" y="72" width="212" height="256" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="170" cy="142" r="40" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <circle cx="170" cy="132" r="14" fill="#1E293B"/>
+  <path d="M144 168C144 155 155.5 148 170 148C184.5 148 196 155 196 168" fill="#2563EB"/>
+  <rect x="108" y="198" width="124" height="12" rx="6" fill="#0F172A"/>
+  <rect x="126" y="220" width="88" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="86" y="248" width="76" height="24" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="124" y="264" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E40AF">Indie Music</text>
+  <rect x="170" y="248" width="82" height="24" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="211" y="264" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E40AF">Coffee Walks</text>
+  <rect x="114" y="282" width="112" height="24" rx="12" fill="#FFF1F2" stroke="#FECDD3"/>
+  <text x="170" y="298" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#BE123C">Campus Dating</text>
+
+  <!-- Right Vibe Card -->
+  <rect x="364" y="72" width="212" height="256" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="470" cy="142" r="40" fill="#FFF1F2" stroke="#FECDD3" stroke-width="2"/>
+  <circle cx="470" cy="132" r="14" fill="#0F172A"/>
+  <path d="M444 168C444 155 455.5 148 470 148C484.5 148 496 155 496 168" fill="#E11D48"/>
+  <rect x="408" y="198" width="124" height="12" rx="6" fill="#0F172A"/>
+  <rect x="426" y="220" width="88" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="386" y="248" width="80" height="24" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="426" y="264" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E40AF">Photography</text>
+  <rect x="474" y="248" width="80" height="24" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="514" y="264" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E40AF">Matcha Latte</text>
+  <rect x="414" y="282" width="112" height="24" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="470" y="298" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#065F46">Canteen Meet</text>
+
+  <!-- Center Match Connection -->
+  <path d="M286 200H354" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <circle cx="320" cy="200" r="28" fill="#0F172A"/>
+  <path d="M320 212C320 212 306 202.8 306 194.5C306 190.4 309.3 187 313.5 187C316.1 187 318.4 188.3 320 190.4C321.6 188.3 323.9 187 326.5 187C330.7 187 334 190.4 334 194.5C334 202.8 320 212 320 212Z" fill="#FB7185"/>
+  <rect x="255" y="42" width="130" height="24" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="320" y="58" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">VIBE MATCHED</text>
+</svg>

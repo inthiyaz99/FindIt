@@ -1,0 +1,44 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Uploaded user/item media (local dev)
+uploads/
+**/uploads/
+
+# Dependencies & Build outputs
+node_modules/
+**/node_modules/
+target/
+**/target/
+build/
+**/build/
+dist/
+dist-ssr/
+**/dist/
+
+# IDE & Editor temporary files
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+.classpath
+.project
+.settings/
+.apt_generated/
+.sts4-cache/
+*.sw?
+
+# Logs & OS
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+.DS_Store
+Thumbs.db

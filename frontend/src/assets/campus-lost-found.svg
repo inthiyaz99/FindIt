@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="20" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="592" height="352" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Campus Map Grid -->
+  <path d="M84 110H556M84 200H556M84 290H556M180 60V340M320 60V340M460 60V340" stroke="#F1F5F9" stroke-width="2"/>
+
+  <!-- Lost Card -->
+  <rect x="92" y="102" width="196" height="196" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2"/>
+  <rect x="136" y="142" width="108" height="72" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <circle cx="190" cy="178" r="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="190" y="248" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#92400E">Lost Item Reported</text>
+  <text x="190" y="268" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" fill="#B45309">Library · 2nd Floor</text>
+
+  <!-- Found Card -->
+  <rect x="352" y="102" width="196" height="196" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <circle cx="450" cy="178" r="36" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <path d="M436 178L446 188L466 168" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="450" y="248" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E40AF">Ownership Verified</text>
+  <text x="450" y="268" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" fill="#1D4ED8">Safe Handover Ready</text>
+
+  <path d="M294 200H346" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M338 192L346 200L338 208" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
