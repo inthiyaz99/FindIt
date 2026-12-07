@@ -14,10 +14,10 @@ RUN mvn clean package -DskipTests -B
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
-# Non-root runtime user, upload directories, and TiDB truststore directory
+# Non-root runtime user and upload directories
 RUN addgroup -S findit && adduser -S findit -G findit \
-    && mkdir -p /app/uploads /var/data/uploads /etc/secrets \
-    && chown -R findit:findit /app /var/data/uploads /etc/secrets
+    && mkdir -p /app/uploads /var/data/uploads \
+    && chown -R findit:findit /app /var/data/uploads
 
 COPY --from=builder --chown=findit:findit /app/target/findit-0.0.1-SNAPSHOT.jar /app/app.jar
 COPY --chown=findit:findit docker-entrypoint.sh /app/docker-entrypoint.sh

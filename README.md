@@ -115,8 +115,8 @@ Render does not offer a native Java runtime, so deploy the backend using [`backe
 - **Required Environment Variables on Render**:
   - `SPRING_PROFILES_ACTIVE=prod` *(already defaulted in Dockerfile)*
   - **For TiDB Cloud Starter (TLS `VERIFY_IDENTITY`)**:
-    - `TIDB_TRUSTSTORE_BASE64`: Base64-encoded `tidb-truststore.p12` (decoded at startup to `/etc/secrets/tidb-truststore.p12`)
-    - `DB_URL`: `jdbc:mysql://<TIDB_HOST>:4000/<TIDB_DATABASE>?sslMode=VERIFY_IDENTITY&trustCertificateKeyStoreUrl=file:///etc/secrets/tidb-truststore.p12&trustCertificateKeyStoreType=PKCS12&trustCertificateKeyStorePassword=<TRUSTSTORE_PASSWORD>&serverTimezone=UTC`
+    - `TIDB_TRUSTSTORE_BASE64`: Base64-encoded `tidb-truststore.p12` (decoded at startup to `/tmp/tidb-truststore.p12`)
+    - `DB_URL`: `jdbc:mysql://<TIDB_HOST>:4000/<TIDB_DATABASE>?sslMode=VERIFY_IDENTITY&trustCertificateKeyStoreUrl=file:///tmp/tidb-truststore.p12&trustCertificateKeyStoreType=PKCS12&trustCertificateKeyStorePassword=<TRUSTSTORE_PASSWORD>&serverTimezone=UTC`
     - `DB_USERNAME`, `DB_PASSWORD`
   - **Or for Railway / Standard MySQL**: `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, `MYSQLPASSWORD` (overridden if `DB_URL`/`DB_USERNAME`/`DB_PASSWORD` are set)
   - `JWT_SECRET` *(random string ≥ 32 chars)*
