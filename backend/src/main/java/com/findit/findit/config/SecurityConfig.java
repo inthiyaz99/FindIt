@@ -50,6 +50,7 @@ public class SecurityConfig {
         this.userDetailsService = userDetailsService;
         this.allowedOrigins = Arrays.stream(allowedOriginsRaw.split(","))
                 .map(String::trim)
+                .map(s -> s.replaceAll("/+$", ""))
                 .filter(s -> !s.isEmpty())
                 .toList();
     }

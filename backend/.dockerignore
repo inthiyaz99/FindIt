@@ -1,0 +1,12 @@
+target/
+uploads/
+.env
+.env.*
+.git/
+.mvn/wrapper/maven-wrapper.jar
+*.log
+*.iml
+.idea/
+.vscode/
+schema.sql
+HELP.md

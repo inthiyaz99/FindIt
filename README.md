@@ -102,9 +102,33 @@ npm run build
 
 ---
 
-## 5. Production Deployment Guidance
+## 5. Production Deployment (Render Docker + Railway MySQL)
 
-1. Set strong production environment variables (`JWT_SECRET` >= 64 random chars, dedicated MySQL user, `JPA_DDL_AUTO=validate` after initial schema creation, `CORS_ALLOWED_ORIGINS=https://your-domain.com`).
-2. Build the frontend (`npm run build`) and serve `frontend/dist/` behind Nginx/Caddy (or CDN), proxying `/api`, `/uploads`, and `/ws` (with WebSocket upgrade headers) to the Spring Boot service (`java -jar target/findit-0.0.1-SNAPSHOT.jar`).
-3. Persist the `UPLOAD_DIR` volume or swap `StorageService` for an S3-compatible object store.
-4. Serve over HTTPS (`wss://` for WebSockets).
+### Backend Web Service on Render (Docker)
+Render does not offer a native Java runtime, so deploy the backend using [`backend/Dockerfile`](backend/Dockerfile) (multi-stage Maven + Java 21 JRE):
+
+- **Language / Runtime**: `Docker`
+- **Root Directory**: `backend`
+- **Dockerfile Path**: `./Dockerfile` (relative to `backend`)
+- **Health Check Path**: `/api/health`
+- **Important (Railway External TCP Proxy)**: Render cannot connect to Railway's internal `mysql.railway.internal` host. In your Railway MySQL service, copy the **Public Network / TCP Proxy** host and port (e.g., `switchyard.proxy.rlwy.net` and port `12345`) for `MYSQLHOST` and `MYSQLPORT` (or pass a full `DB_URL`).
+- **Required Environment Variables on Render**:
+  - `SPRING_PROFILES_ACTIVE=prod` *(already defaulted in Dockerfile)*
+  - `MYSQLHOST` *(Railway public TCP proxy domain, e.g. `switchyard.proxy.rlwy.net`)*
+  - `MYSQLPORT` *(Railway public TCP proxy port, e.g. `43210`)*
+  - `MYSQLDATABASE` *(e.g. `railway`)*
+  - `MYSQLUSER` *(from Railway MySQL)*
+  - `MYSQLPASSWORD` *(from Railway MySQL)*
+  - *(Optional overrides)*: `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` override `MYSQL*` values when set
+  - `JWT_SECRET` *(random string ≥ 32 chars)*
+  - `CORS_ALLOWED_ORIGINS` *(exact frontend HTTPS URL, e.g. `https://findit-web.onrender.com`, no trailing slash)*
+  - `UPLOAD_DIR` *(defaults to `/app/uploads`; set `/var/data/uploads` if attaching a Render Persistent Disk mounted at `/var/data/uploads`)*
+  - *(Optional initial admin)*: `ADMIN_BOOTSTRAP_EMAIL`, `ADMIN_BOOTSTRAP_PASSWORD`, `ADMIN_BOOTSTRAP_NAME`
+- **Fresh Cloud Database Tables**: Hibernate creates/updates all 11 tables automatically on first boot (`JPA_DDL_AUTO=update`), or you can run [`backend/schema.sql`](backend/schema.sql) directly inside Railway's target database (`MYSQLDATABASE`) and then set `JPA_DDL_AUTO=validate`.
+
+### Frontend on Render (Static Site) or Vercel/Netlify
+- **Root Directory**: `frontend`
+- **Build Command**: `npm ci && npm run build`
+- **Publish Directory**: `dist`
+- **Environment Variable**: `VITE_API_BASE_URL=https://<your-backend-service>.onrender.com`
+- Add a rewrite rule `/* -> /index.html` for React Router SPA routes.

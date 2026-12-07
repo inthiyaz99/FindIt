@@ -37,6 +37,15 @@ class FinditIntegrationTests {
     }
 
     @Test
+    void healthEndpointRespondsUpWithoutAuthentication() throws Exception {
+        mockMvc.perform(get("/api/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"))
+                .andExpect(jsonPath("$.service").value("findit-backend"))
+                .andExpect(jsonPath("$.timestamp").isNotEmpty());
+    }
+
+    @Test
     void fullEndToEndWorkflowAndSecurityChecks() throws Exception {
         String finderEmail = "finder-" + System.nanoTime() + "@example.com";
         String ownerEmail = "owner-" + System.nanoTime() + "@example.com";
