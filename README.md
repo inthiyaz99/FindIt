@@ -114,12 +114,11 @@ Render does not offer a native Java runtime, so deploy the backend using [`backe
 - **Important (Railway External TCP Proxy)**: Render cannot connect to Railway's internal `mysql.railway.internal` host. In your Railway MySQL service, copy the **Public Network / TCP Proxy** host and port (e.g., `switchyard.proxy.rlwy.net` and port `12345`) for `MYSQLHOST` and `MYSQLPORT` (or pass a full `DB_URL`).
 - **Required Environment Variables on Render**:
   - `SPRING_PROFILES_ACTIVE=prod` *(already defaulted in Dockerfile)*
-  - `MYSQLHOST` *(Railway public TCP proxy domain, e.g. `switchyard.proxy.rlwy.net`)*
-  - `MYSQLPORT` *(Railway public TCP proxy port, e.g. `43210`)*
-  - `MYSQLDATABASE` *(e.g. `railway`)*
-  - `MYSQLUSER` *(from Railway MySQL)*
-  - `MYSQLPASSWORD` *(from Railway MySQL)*
-  - *(Optional overrides)*: `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` override `MYSQL*` values when set
+  - **For TiDB Cloud Starter (TLS `VERIFY_IDENTITY`)**:
+    - `TIDB_TRUSTSTORE_BASE64`: Base64-encoded `tidb-truststore.p12` (decoded at startup to `/etc/secrets/tidb-truststore.p12`)
+    - `DB_URL`: `jdbc:mysql://<TIDB_HOST>:4000/<TIDB_DATABASE>?sslMode=VERIFY_IDENTITY&trustCertificateKeyStoreUrl=file:///etc/secrets/tidb-truststore.p12&trustCertificateKeyStoreType=PKCS12&trustCertificateKeyStorePassword=<TRUSTSTORE_PASSWORD>&serverTimezone=UTC`
+    - `DB_USERNAME`, `DB_PASSWORD`
+  - **Or for Railway / Standard MySQL**: `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, `MYSQLPASSWORD` (overridden if `DB_URL`/`DB_USERNAME`/`DB_PASSWORD` are set)
   - `JWT_SECRET` *(random string ≥ 32 chars)*
   - `CORS_ALLOWED_ORIGINS` *(exact frontend HTTPS URL, e.g. `https://findit-web.onrender.com`, no trailing slash)*
   - `UPLOAD_DIR` *(defaults to `/app/uploads`; set `/var/data/uploads` if attaching a Render Persistent Disk mounted at `/var/data/uploads`)*

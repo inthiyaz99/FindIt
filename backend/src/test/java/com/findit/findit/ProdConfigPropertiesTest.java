@@ -31,7 +31,7 @@ class ProdConfigPropertiesTest {
 
         assertEquals("10000", env.getProperty("server.port"));
         assertEquals(
-                "jdbc:mysql://switchyard.proxy.rlwy.net:43210/railway?sslMode=PREFERRED&allowPublicKeyRetrieval=true&serverTimezone=UTC",
+                "jdbc:mysql://switchyard.proxy.rlwy.net:43210/railway?sslMode=VERIFY_IDENTITY&allowPublicKeyRetrieval=true&serverTimezone=UTC",
                 env.getProperty("spring.datasource.url")
         );
         assertEquals("railuser", env.getProperty("spring.datasource.username"));

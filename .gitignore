@@ -2,6 +2,10 @@
 .env
 .env.*
 !.env.example
+*.p12
+*.jks
+*.pem
+*.key
 
 # Uploaded user/item media (local dev)
 uploads/
