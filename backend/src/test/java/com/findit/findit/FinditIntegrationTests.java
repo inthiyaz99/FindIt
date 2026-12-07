@@ -46,6 +46,41 @@ class FinditIntegrationTests {
     }
 
     @Test
+    void corsPreflightAndPublicEndpointsAllowConfiguredOriginsAndRejectUntrusted() throws Exception {
+        String allowedOrigin = "http://localhost:5173";
+
+        mockMvc.perform(options("/api/auth/register")
+                .header("Origin", allowedOrigin)
+                .header("Access-Control-Request-Method", "POST")
+                .header("Access-Control-Request-Headers", "content-type,authorization"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", allowedOrigin))
+                .andExpect(header().string("Access-Control-Allow-Credentials", "true"))
+                .andExpect(header().string("Access-Control-Allow-Methods", containsString("POST")));
+
+        mockMvc.perform(get("/api/items/recent")
+                .header("Origin", allowedOrigin))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", allowedOrigin));
+
+        mockMvc.perform(get("/api/vibes")
+                .header("Origin", allowedOrigin))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", allowedOrigin));
+
+        mockMvc.perform(get("/api/canteen/spots")
+                .header("Origin", allowedOrigin))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", allowedOrigin));
+
+        mockMvc.perform(options("/api/auth/register")
+                .header("Origin", "https://untrusted.example.com")
+                .header("Access-Control-Request-Method", "POST"))
+                .andExpect(status().isForbidden())
+                .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
+    }
+
+    @Test
     void fullEndToEndWorkflowAndSecurityChecks() throws Exception {
         String finderEmail = "finder-" + System.nanoTime() + "@example.com";
         String ownerEmail = "owner-" + System.nanoTime() + "@example.com";

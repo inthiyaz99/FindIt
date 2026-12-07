@@ -82,5 +82,6 @@ class ProdConfigPropertiesTest {
         );
         assertEquals("cloud_user", env.getProperty("spring.datasource.username"));
         assertEquals("cloud_pass", env.getProperty("spring.datasource.password"));
+        assertEquals("https://find-it-seven-jade.vercel.app", env.getProperty("findit.cors.allowed-origins"));
     }
 }

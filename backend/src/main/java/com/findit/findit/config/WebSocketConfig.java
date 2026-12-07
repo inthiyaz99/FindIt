@@ -38,8 +38,9 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         this.userDetailsService = userDetailsService;
         this.allowedOrigins = Arrays.stream(allowedOriginsRaw.split(","))
                 .map(String::trim)
+                .map(s -> s.replaceAll("^[\"']+|[\"']+$", ""))
                 .map(s -> s.replaceAll("/+$", ""))
-                .filter(s -> !s.isEmpty())
+                .filter(s -> !s.isEmpty() && !"*".equals(s))
                 .toList()
                 .toArray(String[]::new);
     }
